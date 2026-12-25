@@ -10,18 +10,23 @@ import os
 # (tagline, wit, clarity, economy, memorability) each 0..10, hand-scored
 # against the brief; on-subject is checked mechanically below.
 POOL = [
-    ("Other agents autocomplete code; this one completes coding bounties on make.fun — builds, wins, banks.", 9, 9, 8, 9),
-    ("You sleep; it reads the make.fun brief, ships the code, and wakes you with the bounty won.", 8, 9, 8, 8),
-    ("Brief in, build shipped, bounty won — the make.fun agent that does all three while you watch.", 7, 9, 9, 9),
-    ("Other agents write code. This one builds what make.fun bounties pay for — and wins them.", 8, 8, 8, 8),
-    ("Give it a make.fun bounty; it returns with working code, first place, and your name on the payout.", 7, 9, 7, 7),
-    ("It doesn't chase make.fun bounties. It builds the entry they were waiting for — then wins it.", 8, 8, 7, 8),
-    ("From brief to bounty: it builds the entry, beats the leaderboard, and brings home the payout.", 6, 9, 8, 8),
-    ("Make.fun, make money: the agent that builds the entry and wins the bounty while you sleep.", 7, 8, 8, 8),
-    ("One agent, every make.fun bounty: it codes the entry, beats the field, banks the prize.", 6, 9, 8, 7),
-    ("Sleep through the deadline. It reads the make.fun brief, ships the build, wins the bounty.", 7, 9, 8, 7),
-    ("Point it at a make.fun bounty and it comes back with a build, a win, and a receipt.", 7, 8, 7, 7),
-    ("The agent that reads make.fun briefs so closely, the leaderboard reads like a receipt.", 8, 6, 8, 8),
+    # Winner: the autocomplete/autopayout twist lands, builds + wins are
+    # both explicit, and no word repeats the claim (81 chars).
+    ("Less autocomplete, more autopayout: it builds make.fun entries and wins bounties.", 9, 10, 9, 9),
+    ("Less autocomplete, more autopayout: it builds make.fun entries and wins the bounties.", 9, 10, 8, 9),
+    ("Less autocomplete, more autopayout: this agent builds make.fun entries and wins bounties.", 9, 10, 8, 9),
+    ("From autocomplete to autopayout: it builds make.fun entries and wins bounties.", 8, 10, 9, 8),
+    # Previous round's line: same pun, but the builds/wins/banks tail
+    # repeats the main clause, so economy and rhythm suffer (101 chars).
+    ("Other agents autocomplete code; this one completes coding bounties on make.fun — builds, wins, banks.", 8, 9, 6, 8),
+    ("Other agents autocomplete code. Mine completes make.fun bounties — builds, wins, banks.", 8, 9, 8, 8),
+    ("Other agents finish sentences; this one builds make.fun entries and banks bounties.", 9, 8, 8, 9),
+    # Witty, but never says it builds anything: off-subject, loses outright.
+    ("Other agents finish your sentences. This one finishes make.fun bounties — and banks them.", 9, 7, 8, 9),
+    ("This agent turns make.fun briefs into builds, builds into wins, wins into payout.", 7, 9, 9, 9),
+    ("It turns make.fun briefs into builds, builds into wins, and wins into bank.", 7, 7, 9, 9),
+    ("Autocomplete is for code. This agent builds, wins, and banks make.fun bounties.", 7, 10, 9, 7),
+    ("Your agent autocompletes code. Mine autocompletes make.fun bounties — build, win, bank.", 8, 7, 7, 8),
 ]
 
 WEIGHTS = (4, 3, 2, 2)  # wit, clarity, economy, memorability
